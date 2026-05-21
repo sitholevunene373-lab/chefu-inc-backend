@@ -43,7 +43,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       path: request.url,
       method: request.method,
       message,
-      ...(errors && { errors }),
+      ...(errors ? { errors } : {}),
     };
 
     this.logger.error(

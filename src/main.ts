@@ -2,34 +2,48 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import * as dotenv from 'dotenv';
 
+dotenv.config();
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const logger = new Logger('Bootstrap');
 
-  // Configure CORS for multiple environments
   const corsOrigins = [
-    'http://localhost:3001', // Local development
-    'http://localhost:3000', // Local backend
-    'https://chefuinc.com', // Production frontend
-    'https://www.chefuinc.com', // Production with www
-    'https://api.chefuinc.com', // Production API subdomain
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'https://chefuinc.com',
+    'https://www.chefuinc.com',
+    'https://api.chefuinc.com',
   ];
 
-  // Add environment-specific URL if provided
   if (process.env.FRONTEND_URL) {
     corsOrigins.push(process.env.FRONTEND_URL);
   }
 
+  const allowedBaseDomains = ['localhost', 'chefuinc.com'];
+
   app.enableCors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps or curl requests)
-      if (!origin || corsOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error('Not allowed by CORS'));
+      // Allow mobile apps, Postman, curl
+      if (!origin) return callback(null, true);
+
+      const exactMatch = corsOrigins.includes(origin);
+
+      const subdomainMatch = allowedBaseDomains.some((domain) => {
+        const regex = new RegExp(
+          `^https?:\\/\\/(.*\\.)?${domain.replace('.', '\\.')}$`,
+        );
+        return regex.test(origin);
+      });
+
+      if (exactMatch || subdomainMatch) {
+        return callback(null, true);
       }
+
+      return callback(new Error('Not allowed by CORS'));
     },
+
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
@@ -37,7 +51,6 @@ async function bootstrap() {
     maxAge: 3600,
   });
 
-  // Global validation pipe
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -49,7 +62,6 @@ async function bootstrap() {
     }),
   );
 
-  // Global exception filters
   app.useGlobalFilters(new AllExceptionsFilter());
 
   const port = process.env.PORT ?? 3000;
@@ -59,7 +71,7 @@ async function bootstrap() {
 
   logger.log(`🚀 Backend running on port ${port}`);
   logger.log(`📍 Environment: ${nodeEnv}`);
-  logger.log(`✅ CORS enabled for: ${corsOrigins.join(', ')}`);
+  logger.log(`🌐 CORS enabled for chefuinc.com + subdomains`);
 }
 
 bootstrap().catch((error) => {
