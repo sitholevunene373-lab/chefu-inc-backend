@@ -1,15 +1,15 @@
-# ChefUI Backend API
+# CheFu Inc Backend API
 
 > Production-ready NestJS backend with Firebase Authentication & Firestore integration
 
 ![NestJS](https://img.shields.io/badge/NestJS-v11-red?logo=nestjs)
 ![Firebase](https://img.shields.io/badge/Firebase-Admin%20SDK-yellow?logo=firebase)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)
-![License](https://img.shields.io/badge/License-UNLICENSED-blue)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
 ## 🎯 Overview
 
-This is a complete backend API solution designed to serve the ChefUI frontend at `https://chefuinc.com`. Built with NestJS and Firebase, it provides:
+This is a complete backend API solution designed to serve the CheFu Inc. at `https://chefuinc.com`. Built with NestJS and Firebase, it provides:
 
 - **🔐 Firebase Authentication** - JWT token verification and user management
 - **📚 Course Management** - Full CRUD operations on Firebase Firestore
@@ -125,6 +125,10 @@ FIREBASE_CLIENT_EMAIL=firebase-adminsdk-...@...iam.gserviceaccount.com
 FIREBASE_PRIVATE_KEY=-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----\n
 FRONTEND_URL=https://chefuinc.com
 PORT=3000
+SPOTIFY_CLIENT_ID=xxx
+SPOTIFY_CLIENT_SECRET=xxx
+SPOTIFY_ARTIST_ID=xxx
+DATABASE_URL=postgresql://...
 ```
 
 ## 📖 Usage Example
