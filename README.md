@@ -1,98 +1,211 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# ChefUI Backend API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+> Production-ready NestJS backend with Firebase Authentication & Firestore integration
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+![NestJS](https://img.shields.io/badge/NestJS-v11-red?logo=nestjs)
+![Firebase](https://img.shields.io/badge/Firebase-Admin%20SDK-yellow?logo=firebase)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)
+![License](https://img.shields.io/badge/License-UNLICENSED-blue)
 
-## Description
+## 🎯 Overview
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This is a complete backend API solution designed to serve the ChefUI frontend at `https://chefuinc.com`. Built with NestJS and Firebase, it provides:
 
-## Project setup
+- **🔐 Firebase Authentication** - JWT token verification and user management
+- **📚 Course Management** - Full CRUD operations on Firebase Firestore
+- **🔍 Advanced Search** - Search, filter by level, filter by instructor
+- **🛡️ Security** - JWT guards, CORS configuration, error handling
+- **📡 REST API** - Well-documented, production-ready endpoints
+- **🚀 Scalable** - Serverless Firebase backend
 
+## 📋 Documentation
+
+| Document | Purpose |
+|----------|---------|
+| [QUICK_START.md](./QUICK_START.md) | ⚡ Start here - 5 minute setup |
+| [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) | 📖 Complete API reference |
+| [BACKEND_SETUP.md](./BACKEND_SETUP.md) | 🛠️ Installation & configuration |
+| [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) | 🚀 Deploy to production |
+| [ARCHITECTURE_DIAGRAM.md](./ARCHITECTURE_DIAGRAM.md) | 🏗️ System architecture |
+| [IMPLEMENTATION_SUMMARY.md](./IMPLEMENTATION_SUMMARY.md) | 📝 What was built |
+| [PRE_DEPLOYMENT_CHECKLIST.md](./PRE_DEPLOYMENT_CHECKLIST.md) | ✅ Deployment checklist |
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
 ```bash
-$ npm install
+node --version  # Need 18+
+npm install
 ```
 
-## Compile and run the project
-
+### 2. Configure Firebase
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+cp .env.example .env
+# Edit .env with your Firebase credentials
 ```
 
-## Run tests
-
+### 3. Start Development
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm run start:dev
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+### 4. Test It
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+curl http://localhost:3000/health
+curl http://localhost:3000/courses
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+**→ Full setup: [QUICK_START.md](./QUICK_START.md)**
 
-## Resources
+## 📦 API Endpoints
 
-Check out a few resources that may come in handy when working with NestJS:
+### Authentication (`/auth`)
+- `POST /auth/verify-token` - Verify Firebase ID token
+- `POST /auth/verify-email` - Check email registration
+- `GET /auth/me` - Get current user (protected)
+- `POST /auth/revoke-tokens` - Logout user
+- `POST /auth/create-custom-token` - Generate custom tokens
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Courses (`/courses`)
+- `GET /courses` - Get all courses
+- `GET /courses/:id` - Get specific course
+- `GET /courses/search?q=query` - Search courses
+- `GET /courses/level/:level` - Filter by difficulty
+- `GET /courses/instructor/:instructor` - Filter by instructor
+- `POST /courses` - Create course (protected)
+- `PUT /courses/:id` - Update course (protected)
+- `DELETE /courses/:id` - Delete course (protected)
 
-## Support
+**→ Full API docs: [API_DOCUMENTATION.md](./API_DOCUMENTATION.md)**
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## 🏗️ Architecture
 
-## Stay in touch
+```
+Frontend (chefuinc.com)
+    ↓ HTTPS/JSON
+API Gateway
+    ↓
+Controllers → Services → Firestore/Auth
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## 🔐 Security
 
-## License
+✅ JWT Token Verification  
+✅ CORS Configuration  
+✅ Protected Routes  
+✅ Error Handling  
+✅ Input Validation  
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 📊 Project Structure
+
+```
+src/
+├── auth/          # Authentication module
+├── courses/       # Courses module
+├── firebase/      # Firebase setup
+├── config/        # Configuration
+└── main.ts        # Entry point
+```
+
+## 🔧 Commands
+
+```bash
+npm run start:dev       # Development
+npm run build           # Build
+npm run start:prod      # Production
+npm run test            # Tests
+npm run lint            # Lint
+```
+
+## 🌐 Environment Variables
+
+```env
+FIREBASE_PROJECT_ID=your-project-id
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk-...@...iam.gserviceaccount.com
+FIREBASE_PRIVATE_KEY=-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----\n
+FRONTEND_URL=https://chefuinc.com
+PORT=3000
+```
+
+## 📖 Usage Example
+
+```javascript
+// Fetch courses
+const response = await fetch('https://api.chefuinc.com/courses');
+const { data: courses } = await response.json();
+
+// Create course (with auth)
+const token = await user.getIdToken();
+const newCourse = await fetch('https://api.chefuinc.com/courses', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    title: 'Advanced Pastry',
+    description: 'Learn pastry techniques',
+    instructor: 'Chef Jean',
+    duration: 8,
+    level: 'advanced',
+    price: 299.99
+  })
+});
+```
+
+## 🗄️ Firestore Setup
+
+Create `courses` collection with fields:
+- `title` (string)
+- `description` (string)
+- `instructor` (string)
+- `duration` (number)
+- `level` (string: beginner/intermediate/advanced)
+- `price` (number, optional)
+- `createdAt` (timestamp)
+- `updatedAt` (timestamp)
+
+## 🚀 Deployment
+
+Deploy to:
+- Google Cloud Run (recommended)
+- AWS EC2/ECS
+- Heroku
+- DigitalOcean
+- Self-hosted
+
+**→ Full guide: [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)**
+
+## ✅ Pre-Deployment
+
+Before deploying:
+- [ ] Dependencies installed
+- [ ] Firebase configured
+- [ ] Firestore collection created
+- [ ] Endpoints tested
+- [ ] Environment variables set
+- [ ] Security rules configured
+
+**→ Full checklist: [PRE_DEPLOYMENT_CHECKLIST.md](./PRE_DEPLOYMENT_CHECKLIST.md)**
+
+## 📚 Learning Resources
+
+- [NestJS Docs](https://docs.nestjs.com)
+- [Firebase Docs](https://firebase.google.com/docs)
+- [Firestore Guide](https://firebase.google.com/docs/firestore)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+
+## 🎉 Getting Started
+
+1. **Beginners:** Start with [QUICK_START.md](./QUICK_START.md)
+2. **Developers:** Read [API_DOCUMENTATION.md](./API_DOCUMENTATION.md)
+3. **DevOps:** Follow [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)
+4. **Architects:** Review [ARCHITECTURE_DIAGRAM.md](./ARCHITECTURE_DIAGRAM.md)
+
+---
+
+**Backend Version:** 0.0.1  
+**Status:** ✅ Production Ready  
+**Built with:** NestJS + Firebase + TypeScript
+
+**Let's build something amazing! 🚀**
